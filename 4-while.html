@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <!-- Reversing the digits in a Number -->
+    <script>
+        //Assigning a value in the condition of while loop will go into an infinte loop
+        //When comparing values like this "-45" < "-25"   "-" = "-" next "4" > "2". So the condition is false
+        // 2 % 1 == 0
+        // "a" / 2 !== 0 - true
+        // 2 / 0 == Infinity
+        let num = 8923;
+        let rev = 0;
+        while (num != 0) {
+            rev = (rev * 10) + (num % 10);
+            num = Math.trunc(num / 10);
+        }
+        console.log(rev);
+        /*
+        To Reverse the digits of the given Number:
+        1. Take a Number as Input from the User.
+        2. Take the each digit from the given number from the right side.
+        3. Accumulate each digit by moving the decimal places of the previous digit to the left.
+        4. After completion of accumulating all the digits of the Number, display the reversed number.
+        */
+    </script>
+</body>
+
+</html>

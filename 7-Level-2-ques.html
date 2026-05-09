@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <!-- 1. Write a Program to check if a given Year is a Leap Year -->
+    <script>
+        // let year = +prompt('Enter a Year');
+        // if (isNaN(year)) {
+        //     alert('It is an Invalid Year.')
+        // }
+        // else if ((year % 4 == 0 && year % 100 != 0) || year % 400 == 0) {
+        //     alert('It is a Leap Year.')
+        // }
+        // else {
+        //     alert('It is not a Leap Year.')
+        // }
+        /*
+        1. Take the year as input from the user.
+        2. Check if the year is NaN if it is True then display 'It is an Invalid Year.'
+        3. If it is False, then check the year is divisible by 4 and not divisible by 100 or divisible by 400 
+           if the condition is True then it is a Leap Year. So, display 'It is a Leap Year.'.
+        4. If the both above conditions are False then it must be not a Leap Year. So, display 'It is not a Leap Year.'.
+        */
+    </script>
+    <!-- 2. Write a Program to Largest among 3 Numbers -->
+    <script>
+        // let a = +prompt('Enter a Number 1');
+        // let b = +prompt('Enter a Number 2');
+        // let c = +prompt('Enter a Number 3');
+        // if (isNaN(a) || isNaN(b) || isNaN(c)) {
+        //     alert('Invalid Inputs');
+        // }
+        // else if (a === b && b == c) {
+        //     alert('All 3 Numbers are Equal')
+        // }
+        // else if (a >= b && a >= c) {
+        //     alert(`${a} is Greater`);
+        // }
+        // else if (b >= a && b >= c) {
+        //     alert(`${b} is Greater`);
+        // }
+        // else {
+        //     alert(`${c} is Greater`);
+        // }
+        /*
+        1. Take 3 Numbers input from user.
+        2. Check if any of the 3 numbers are NaN if it is true then display 'Invalid Inputs'.
+        3. If it is False then check if all 3 numbers are equal if they are equal then display 'All 3 Numbers are Equal'.
+        4. If they aren't equal then check first number is greater than all other 2 numbers if it is greater then display '1st one is Greater'.
+        5. If not then check second number is greater than all other 2 if it is greater then display '2nd one is greater'.
+        6. If it is not true then the 3rd number must be greater. So display '3rd one is greater'. 
+        */
+    </script>
+    <script>
+        const ar = [10, 20, 30, 40, 50];
+        console.log(ar.length % 2 == 0 ? ar[(ar.length / 2) - 1] : ar[parseInt(ar.length / 2)]);
+    </script>
+</body>
+
+</html>

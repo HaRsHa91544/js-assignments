@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Document</title>
+</head>
+
+<body>
+   <!-- 1. Check the number is Positive, Negative or Zero -->
+   <script>
+      // let num = +prompt('Enter a Number');
+      // if (num > 0) {
+      //     confirm('It is a Positive Number');
+      // }
+      // else if (num < 0) {
+      //     confirm('It is a Negative Number');
+      // }
+      // else {
+      //     confirm('It is Zero or other value.');
+      // }
+      /*
+      1. Take a number as input and store it in a variable called num. Here +prompt
+         is used to take input from the user and to convert it into Number.
+      2. Using if Statement check the number in variable num is positive by writing the 
+         condition that number is greater than 0.
+      3. If it is true then the statement in the if block is executed and displays  
+         'It is a Positive Number'.
+      4. If it is false then the else if statement is checked that the number is 
+         negative with condition number is less than 0. If it is true then the statement in the else if block 
+         is executed and displays 'It is a Negative Number'.
+      5. If the else if statement 's condition is false then the statement inside else block 
+         is executed because it may be Zero or other value. So it displays 'It is Zero or other value.'.
+      */
+   </script>
+   <!-- 2. Check the number is even or odd -->
+   <script>
+      // let num = +prompt('Enter a Number');
+      // if (num % 2) {
+      //     alert('It is Odd Number')
+      // }
+      // else {
+      //     alert('It is Even Number')
+      // }
+      /*
+      1. Take a Number as input using +prompt function which converts string into number and
+         store it in a variable called num.
+      2. Firstly the if statement checks the Value in the Variable num is an Odd Number with a 
+         condition num % 2 which calculates the remainder of num divided by 2. 
+      3. It returns 0 or 1 while dividing a number with 2. If it is 1 then the if statement's
+         condition is true because the Odd Number get 1 as remainder when it is divided by 2. 
+         So, the if block statement is executed and diplays 'It is Odd Number'.
+      4. If it returns 0 then the condition is false because it is a falsy value and 
+         an even number get remainder as 0 when it is divided by 2 and the if block
+         statement is skipped and else block statement is executed. So, it diplays 'It is Even Number'.
+      */
+   </script>
+   <!-- 3. Check the Person is Eligible to Vote or not -->
+   <script>
+      // let age = +prompt('Enter the Age');
+      // if (age >= 18) {
+      //    alert('You are Eligible to Vote');
+      // }
+      // else if (isNaN(age) || age < 0) {
+      //    alert('You entered an Invalid Age');
+      // }
+      // else {
+      //    alert('You are not Eligible to Vote');
+      // }
+      /*
+      1. Take the User's Age as input using +prompt function to convert the String input to Number. 
+         And stored in a variable called age.
+      2. To check the user is eligible if statement is used with a condition that the value in variable 'age' is
+         greater than or equal to 18. If the condition is True then the user is eligible for vote because the age is more than 18 years. 
+         So, if block's statement is executed and 'You are Eligible to Vote' is displayed.
+      3. If the condition is False then the else if block condition is checked that is if the age is less than 18.
+         If it is True then else if block's statement is executed and 'You are not eligible to Vote' is displayed.
+      4. Again, the else if statement's condition is False then it can be said that the Value in variable 'age'
+         is NaN (Not a Number) or invalid value. So, the else block's statement is executed and displayed 'You entered an Invalid Age'.
+      */
+   </script>
+   <!-- 4. Check the Student is Pass or Fail in an Exam-->
+   <script>
+      // let marks = +prompt('Enter your Marks (0-100)');
+      // if (Number.isNaN(marks) || marks < 0 || marks > 100) {
+      //    alert('Your Marks are invalid.')
+      // }
+      // else if (marks < 40) {
+      //    alert('You have Failed.')
+      // }
+      // else {
+      //    alert('You have Passed.')
+      // }
+      /*
+      1. Take the marks as input from the Student as (0-100) with +prompt() function which takes String as input and converts it
+         into Number and the input is stored in variable called marks.
+      2. To check the Student is Pass or Fail. Firstly the entered marks should be validated. So, the if statement's expression 
+         checks wheather the marks is a Number or a negative number. If any one of the both conditions is true then
+         the if block statement executes and it displays 'Your Marks are invalid.'.
+      3. If none of the above condition is True then the else if statement's condition is checked that student is failed by getting
+         marks less than 40. If this condition is True then the else if block's statement executes and displays 'You have Failed.'.
+      4. If both conditions are false then the Student can be determine as Passed in exam with marks greater than or equal to 40. So, 
+         the statement in else block executes and displays 'You have Passed.'.
+      */
+   </script>
+</body>
+
+</html>

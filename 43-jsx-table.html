@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script crossorigin="anonymous" src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin="anonymous" src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+</head>
+
+<body>
+    <div id="root"></div>
+    <script type="text/babel">
+        let count = 0;
+        const element = React.createElement('h1', { style: { color: 'red', backgroundColor: 'blue' } }, 'Harsha');
+        const some = ReactDOM.render(element, document.getElementById('root'));
+
+        const btn = <button onClick={countInc}>Count: {count}</button>;
+        ReactDOM.render(btn, document.getElementById('root'));
+        console.log(btn);
+
+        function countInc() {
+            count++;
+        }
+    </script>
+</body>
+
+</html>

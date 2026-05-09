@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            background-color: rgb(250, 250, 250);
+        }
+
+        #products-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            list-style: none;
+        }
+
+        #products-list li {
+            box-shadow: 0px 0px 10px rgb(0, 0, 0, 0.1);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            padding: 8px 24px;
+            margin: 24px;
+            background-color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <ul id="products-list">
+
+    </ul>
+    <script>
+        var productsCount = 0;
+
+        window.addEventListener('scroll', getProducts);
+
+        function getProducts() {
+            fetch(`https://dummyjson.com/products?limit=12&&skip=${productsCount}`)
+                .then((response) => {
+                    return response.json();
+                })
+                .then((data) => {
+                    renderProductCards(data.products);
+                });
+            productsCount += 12;
+        }
+
+        function renderProductCards(products) {
+            products.forEach(product => {
+                const productCard = document.createElement('li');
+
+                const productImage = document.createElement('img');
+                const productName = document.createElement('h2');
+                const productPrice = document.createElement('h3');
+                const productRatings = document.createElement('p');
+
+                productImage.src = product.thumbnail;
+                productName.innerText = product.title;
+                productPrice.innerText = '$' + product.price;
+                productRatings.innerText = 'Ratings: ' + product.rating;
+
+                productCard.appendChild(productImage);
+                productCard.appendChild(productName);
+                productCard.appendChild(productPrice);
+                productCard.appendChild(productRatings);
+
+                document.getElementById('products-list').appendChild(productCard);
+            });
+        }
+
+        getProducts();
+    </script>
+    <script>
+        var req = new XMLHttpRequest();
+        req.open('GET', 'https://pokeapi.co/api/v2/pokemon/', false);
+        req.send();
+        console.log(JSON.parse(req.response));
+        req.onload = () => {
+            console.log('loading');
+        }
+        req.onloadend = () => {
+            console.log(JSON.parse(req.response));
+        }
+    </script>
+</body>
+
+</html>

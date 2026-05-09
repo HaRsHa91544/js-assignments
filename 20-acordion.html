@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .acordion {
+            font-size: 24px;
+        }
+
+        .acordion-head {
+            cursor: pointer;
+            transition: all 0.3s ease-in-out;
+            padding: 24px;
+            background-color: rgb(241, 241, 241);
+        }
+
+        .acordion-head:hover {
+            background-color: gainsboro;
+        }
+
+        .acordion-body {
+            transition: opacity 0.1s ease-in-out;
+            opacity: 0;
+            padding: 24px;
+            background-color: rgb(250, 250, 250);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="acordion">
+        <div class="acordion-head" onclick="openAndCloseAcordion()">Click me to Expand</div>
+        <div class="acordion-body">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Aspernatur vel vitae modi.
+            Cumque odio sunt porro reprehenderit, illo rerum minima provident, ipsum impedit necessitatibus
+            exercitationem quaerat consectetur! Animi, sequi illum?
+            Sequi minus optio nostrum exercitationem obcaecati, ipsa est dolorem facilis tempora assumenda ad cumque sit
+            praesentium distinctio temporibus doloremque voluptatem cupiditate eaque non debitis. Sequi saepe
+            consequatur sapiente molestias voluptas?</div>
+    </div>
+    <script>
+        let acordionOpen = false;
+
+        function openAndCloseAcordion() {
+            if (!acordionOpen) {
+                document.getElementById('acordion-body').style.opacity = '1';
+                acordionOpen = true;
+            }
+            else {
+                document.getElementById('acordion-body').style.opacity = '0';
+                acordionOpen = false;
+            }
+        }
+    </script>
+</body>
+
+</html>

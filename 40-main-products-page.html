@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <header class="products-header">
+        <h1 class="products-header-h1">Main Products Page</h1>
+        <h2 class="products-cart-h2">Cart: <span class="cart-items-count-span">0</span></h2>
+    </header>
+    <main class="products-main-section">
+        <ul class="products-list">
+        </ul>
+    </main>
+    <script>
+        const productsListUL = document.querySelector('.products-list');
+        const cartItemsCountSpan = document.querySelector('.cart-items-count-span');
+
+        productsListUL.addEventListener('click', (e) => {
+            const ClickedProductLi = e.target.closest('li');
+
+            const { productId } = ClickedProductLi.dataset;
+
+            window.open(`41-product-item-page.html?product-id=${productId}`, '_blank');
+        });
+
+        function renderProducts(products) {
+            if (!Array.isArray(products)) {
+                return;
+            }
+
+            productsListUL.innerHTML = '';
+
+            let productsHTML = '';
+            products.forEach(product => {
+                const { id, title, thumbnail, price } = product;
+                productsHTML += `
+                    <li class="product-item" data-product-id="${id}">
+                        <img src="${thumbnail}" class="product-image">
+                        <h3 class="product-title">${title}</h3>
+                        <h4 class="product-price">$${price}</h4>
+                    </li>`;
+            });
+
+            productsListUL.innerHTML = productsHTML;
+        }
+
+        function getProducts() {
+            fetch('https://dummyjson.com/products')
+                .then(res => res.json())
+                .then(data => renderProducts(data.products));
+        }
+
+        getProducts();
+
+        function renderCartCount() {
+            let cartCount = JSON.parse(localStorage.getItem('cart'))?.length || 0;
+            console.log(cartCount);
+            cartItemsCountSpan.innerText = cartCount;
+        }
+
+        window.addEventListener('load', renderCartCount);
+        window.addEventListener('storage', renderCartCount);
+    </script>
+</body>
+
+</html>

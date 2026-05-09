@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        var people = [
+            {
+                "firstname": "praveen",
+                "lastname": "gubbala",
+                "age": 36,
+                "gender": "male",
+                "city": "hyd",
+                "salary": 10000
+            },
+            {
+                "firstname": "srikanth",
+                "lastname": "gubbala",
+                "age": 32,
+                "gender": "male",
+                "city": "bengaluru",
+                "salary": 20000
+            },
+            {
+                "firstname": "pradeep",
+                "lastname": "reddy",
+                "age": 21,
+                "gender": "male",
+                "city": "hyd",
+                "salary": 25000
+            },
+            {
+                "firstname": "mounika",
+                "lastname": "mudiraj",
+                "age": 20,
+                "gender": "female",
+                "city": "nalgonda",
+                "salary": 30000
+            },
+            {
+                "firstname": "nikhil",
+                "lastname": "m",
+                "age": 22,
+                "gender": "male",
+                "city": "guntur",
+                "salary": 2000
+            },
+            {
+                "firstname": "riya",
+                "lastname": "bhadouria",
+                "age": 14,
+                "gender": "female",
+                "city": "indore",
+                "salary": 40000
+            }];
+    </script>
+    <!-- Display the people's names who has age more than 25. -->
+    <script>
+        // people.forEach(one => {
+        //     if (one.age > 25)
+        //         console.log(one.firstname);
+        // });
+        /*
+        1. To display the people's name who has age more than 25, a collection of persons should be taken.
+           (people Array where each person's properties are represented as an object).
+        2. Process the collection sequentially like person after a person.
+        3. While processing a specific person check their age is more than 25.
+        4. If the specific person's age is more than 25 then print their fullname.
+        5. Repeat this process until every person in the collection is checked sequentially.
+        */
+    </script>
+    <!-- Display the female names in the people array-->
+    <script>
+        // people.forEach(person => { (person.gender === 'female') ? console.log(person.firstname , person.lastname) : console.log() })
+        /*
+        1. Iterate the dataset of people sequentially.
+        2. Check a specific person's gender field in an iteration is female.
+        3. If the person is female then display her full name which is her firstname and lastname.
+        4. Otherwise just skip the iteration.
+        5. Repeat the above gender checking process for every person in the dataset.
+        */
+    </script>
+    <!-- Adding the year end bonuses to people which 10% increse in salary -->
+    <script>
+        /*console.log(people); //old salaries
+        let newPeople = people.map(person => {
+            let newPerson = structuredClone(person);
+            newPerson.salary += (newPerson.salary * 10) / 100;
+            return newPerson;
+        });
+        console.log(newPeople);*/ // new salaries
+        /*
+        Firstly, display the current salaries of the people to know the changes in next version.
+        1. Iterate the dataset of people sequentially to tranform the salary field for each person.
+        2. At a particular iteration, increase the current salary of the person by 10% as a year end bonus.
+        3. After transforming it store the particular iteration's record in the newPeople dataset.
+        4. Repeat this process until every person's salary is increased by 10% in the people dataset.
+        5. Display the new dataset with adding year end bonuses to the people.
+        */
+    </script>
+    <script>
+        // let b = 100;
+        // console.log(b);
+    </script>
+    <script>
+        var br = [];
+        for (let i = 0; i <= 2; i++)
+            br.push(function () { console.log(i) });
+        console.dir(br[0])
+        br[0]()
+    </script>
+</body>
+
+</html>

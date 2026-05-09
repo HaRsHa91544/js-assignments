@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1><span id="min-count">00</span>:<span id="sec-count">00</span></h1>
+    <button id="timer-start-btn">Start</button>
+    <button id="timer-stop-btn">Stop</button>
+    <button id="timer-reset-btn">Reset</button>
+    <script>
+        const timerStartBtn = document.getElementById('timer-start-btn');
+        const timerStopBtn = document.getElementById('timer-stop-btn');
+        const timerResetBtn = document.getElementById('timer-reset-btn');
+
+        const secCountSpan = document.getElementById('sec-count');
+        const minCountSpan = document.getElementById('min-count');
+
+        var setIntervalTimer;
+
+        //States
+        let min = 0, sec = 0;
+        let currentTimerState = 'stop';
+
+        //Actions
+        timerStartBtn.addEventListener('click', () => {
+            setIntervalTimer = setInterval(() => {
+                if (sec === 59) {
+                    min += 1;
+                    sec = 0;
+                }
+                else {
+                    sec += 1;
+                }
+                secCountSpan.innerText = (sec > 9) ? sec : `0${sec}`;
+                minCountSpan.innerText = (min > 9) ? min : `0${min}`;
+            }, 1000);
+
+            currentTimerState = 'start';
+            changeButtonsState();
+        });
+
+        timerStopBtn.addEventListener('click', () => {
+            clearInterval(setIntervalTimer);
+
+            currentTimerState = 'stop';
+            changeButtonsState();
+        });
+
+        timerResetBtn.addEventListener('click', () => {
+            min = sec = 0;
+            minCountSpan.innerText = secCountSpan.innerText = '00';
+
+            clearInterval(setIntervalTimer);
+
+            currentTimerState = 'stop';
+            changeButtonsState();
+        });
+
+        //UI
+        function changeButtonsState() {
+            if (currentTimerState === 'stop') {
+                timerStartBtn.disabled = false;
+                timerStopBtn.disabled = true;
+            }
+            else {
+                timerStartBtn.disabled = true;
+                timerStopBtn.disabled = false;
+            }
+        }
+
+        changeButtonsState();
+    </script>
+</body>
+
+</html>

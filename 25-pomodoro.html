@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POMODORO</title>
+</head>
+
+<body>
+    <h2>Only Single Task, 25 Minutes Full Focus!</h2>
+
+    <ul>
+        <li><button id="pomodoro-btn" onclick="changeTimerType('pomodoro')">Pomodoro</button></li>
+        <li><button id="short-break-btn" onclick="changeTimerType('shortBreak')">Short Break</button></li>
+        <li><button id="long-break-btn" onclick="changeTimerType('longBreak')">Long Break</button></li>
+    </ul>
+
+    <h1><span id="min-span">25</span>:<span id="sec-span">00</span></h1>
+    <button id="start-timer-btn">Start</button>
+    <button id="reset-timer-btn">Reset</button>
+
+    <script>
+        const startTimerBtn = document.getElementById('start-timer-btn');
+        const resetTimerBtn = document.getElementById('reset-timer-btn');
+        const minCountSpan = document.getElementById('min-span');
+        const secCountSpan = document.getElementById('sec-span');
+
+        const pomodoroBtn = document.getElementById('pomodoro-btn');
+        const shortBreakBtn = document.getElementById('short-break-btn');
+        const longBreakBtn = document.getElementById('long-break-btn');
+
+        //States
+        let min = 25, sec = 0; //Default Pomodoro Timer Type
+        let intervalId;
+        let currentTimerType = 'pomodoro';
+        let currentTimerState = 'pause';
+
+        //Actions
+        startTimerBtn.addEventListener('click', () => {
+
+            if (intervalId) {
+                changeTimerState();
+                return;
+            }
+
+            intervalId = setInterval(() => {
+                if (sec === 0 && min != 0) {
+                    sec = 59;
+                    min--;
+                }
+                else if (min === 0 && sec === 0) {
+                    clearInterval(intervalId);
+                    return;
+                }
+                else {
+                    sec--;
+                }
+                minCountSpan.innerText = (min > 9) ? min : `0${min}`;
+                secCountSpan.innerText = (sec > 9) ? sec : `0${sec}`;
+            }, 1000);
+
+            changeTimerState();
+            pomodoroBtn.disabled = true;
+            longBreakBtn.disabled = true;
+            shortBreakBtn.disabled = true;
+        });
+
+        resetTimerBtn.addEventListener('click', () => {
+            clearInterval(intervalId);
+            intervalId = null;
+            changeTimerType(currentTimerType);
+            currentTimerState = 'pause';
+            startTimerBtn.innerText = 'Play';
+            pomodoroBtn.disabled = false;
+            longBreakBtn.disabled = false;
+            shortBreakBtn.disabled = false;
+        });
+
+        function changeTimerType(timerType) {
+            if (timerType === 'pomodoro') currentTimerType = 'pomodoro', min = 25, sec = 0;
+            else if (timerType === 'shortBreak') currentTimerType = 'shortBreak', min = 5, sec = 0;
+            else if (timerType === 'longBreak') currentTimerType = 'longBreak', min = 15, sec = 0;
+            else return;
+
+            minCountSpan.innerText = (min > 9) ? min : `0${min}`;
+            secCountSpan.innerText = (sec > 9) ? sec : `0${sec}`;
+        }
+
+        function changeTimerState() {
+            if (currentTimerState === 'pause') {
+                currentTimerState = 'play';
+                startTimerBtn.innerText = 'Pause';
+            }
+            else if (currentTimerState === 'play') {
+                clearInterval(intervalId);
+                intervalId = null;
+                currentTimerState = 'pause';
+                startTimerBtn.innerText = 'Play';
+            }
+        }
+    </script>
+</body>
+
+</html>

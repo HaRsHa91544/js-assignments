@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        td,
+        th {
+            padding: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <table border="1" style="border-collapse: collapse;">
+        <thead>
+            <h2>Male's Table</h2>
+            <tr>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>City</th>
+                <th>Salary</th>
+            </tr>
+        </thead>
+        <tbody id="male-table-body">
+
+        </tbody>
+    </table>
+
+    <table border="1" style="border-collapse: collapse;">
+        <thead>
+            <h2>Female's Table</h2>
+            <tr>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>City</th>
+                <th>Salary</th>
+            </tr>
+        </thead>
+        <tbody id="female-table-body">
+
+        </tbody>
+    </table>
+    <!-- <script>
+        const quotes = [
+            {
+                quote: "The only way to do great work is to love what you do.",
+                explanation: "This quote by Steve Jobs emphasizes the importance of passion in achieving excellence in one's work."
+            },
+            {
+                quote: "Innovation distinguishes between a leader and a follower.",
+                explanation: "Another quote from Steve Jobs, highlighting the critical role of innovation in leadership and market differentiation."
+            },
+            {
+                quote: "Stay hungry, stay foolish.",
+                explanation: "A famous line from Steve Jobs' Stanford commencement speech, encouraging continuous learning and unconventional thinking."
+            },
+            {
+                quote: "Your time is limited, don't waste it living someone else's life.",
+                explanation: "This quote, also by Steve Jobs, advises individuals to pursue their own paths and not conform to others' expectations."
+            },
+            {
+                quote: "The future belongs to those who believe in the beauty of their dreams.",
+                explanation: "Eleanor Roosevelt's quote inspires hope and the pursuit of aspirations."
+            },
+            {
+                quote: "Strive not to be a success, but rather to be of value.",
+                explanation: "Albert Einstein's advice focuses on contributing meaningfully rather than just achieving personal success."
+            },
+            {
+                quote: "The only impossible journey is the one you never begin.",
+                explanation: "Tony Robbins encourages taking the first step towards any goal, no matter how daunting."
+            }
+        ];
+        quotes.forEach(quote => {
+            const quoteDiv = document.createElement('div');
+            const quoteH1 = document.createElement('h1');
+            const quoteP = document.createElement('p');
+
+            quoteH1.innerText = quote.quote;
+
+            quoteP.innerText = quote.explanation;
+
+            quoteDiv.appendChild(quoteH1);
+            quoteDiv.appendChild(quoteP);
+
+            document.body.appendChild(quoteDiv);
+
+            quoteH1.addEventListener('click', (ev) => { console.dir(ev.target.nextElementSibling) });
+        });
+
+
+    </script> -->
+    <script>
+        let tableMaleBodyHTML = '';
+        let tableFemaleBodyHTML = '';
+        var people = [
+
+            {
+
+                "firstname": "praveen",
+
+                "lastname": "gubbala",
+
+                "age": 36,
+
+                "gender": "male",
+
+                "city": "hyd",
+
+                "salary": 10000
+
+            },
+
+            {
+
+                "firstname": "srikanth",
+
+                "lastname": "gubbala",
+
+                "age": 32,
+
+                "gender": "male",
+
+                "city": "bengaluru",
+
+                "salary": 20000
+
+            },
+
+            {
+
+                "firstname": "pradeep",
+
+                "lastname": "reddy",
+
+                "age": 21,
+
+                "gender": "male",
+
+                "city": "hyd",
+
+                "salary": 30000
+
+            },
+
+            {
+
+                "firstname": "mounika",
+
+                "lastname": "mudiraj",
+
+                "age": 20,
+
+                "gender": "female",
+
+                "city": "nalgonda",
+
+                "salary": 30000
+
+            },
+
+            {
+
+                "firstname": "nikhil",
+
+                "lastname": "m",
+
+                "age": 22,
+
+                "gender": "male",
+
+                "city": "guntur",
+
+                "salary": 2000
+
+            },
+
+            {
+
+                "firstname": "riya",
+
+                "lastname": "bhadouria",
+
+                "age": 14,
+
+                "gender": "female",
+
+                "city": "indore",
+
+                "salary": 40000
+
+            }
+
+        ];
+
+        function renderTables() {
+            people.forEach((ele) => {
+                if (ele.gender === 'male')
+                    tableMaleBodyHTML += `
+                        <tr>
+                            <td>${ele.firstname}</td>
+                            <td>${ele.lastname}</td>
+                            <td>${ele.age}</td>
+                            <td>${ele.gender}</td>
+                            <td>${ele.city}</td>
+                            <td>${ele.salary}</td>
+                        </tr>
+                `;
+                else
+                    tableFemaleBodyHTML += `
+                        <tr>
+                            <td>${ele.firstname}</td>
+                            <td>${ele.lastname}</td>
+                            <td>${ele.age}</td>
+                            <td>${ele.gender}</td>
+                            <td>${ele.city}</td>
+                            <td>${ele.salary}</td>
+                        </tr>
+                `;
+            });
+            document.getElementById('male-table-body').innerHTML = tableMaleBodyHTML;
+            document.getElementById('female-table-body').innerHTML = tableFemaleBodyHTML;
+        }
+        renderTables();
+
+
+    </script>
+</body>
+
+</html>

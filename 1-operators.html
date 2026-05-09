@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        // 1. Arithmetic Operators
+        //document.write("5" + "5")
+        //Strings meedha Arithmetic operators apply chesthe NaN vasthundhi except + Ex: "h" * "v"
+        //Numbers ni String lo petti kuda Arithmetic operators apply cheyachu ex: "10"*"20" Ex: "10" * 30 except +
+        //Strings and Numbers ni arithmetic operations chesinappudu NaN vasthundi except + Ex: 10 % "hello"
+        //3 operands vunnappudu Numstr, Num, Str arithmetic operations chesthe NaN vasthundhi except for + Ex: "4" - 5 * "he"
+        //Num, Numstr , Num evi operations chesthe same Numbers lage work avuthayi Ex: "2" + "10" + 5   Except +
+    </script>
+    <script>
+        //2. Relational & Logical Operators
+        //document.write("15" > "6")
+        // == checks directly without any type reference
+        // === checks with type of 2 values
+        // When two nums are compared as strings the first character is checked in UNICODE. Ex: "10" < "4"
+        //  "1" < "10" - True, Checks the second digit if both digits are equal
+        // When A num is compared with str the str is typecasted to num but it is NaN. So, always False.
+        // 1==true - true but 1===true - false because the types are different
+        // When a num is compared <,> with null then it is converted to 0.
+        // && and || returns - 0, false, 1, true as last value
+        // When str are compared by chars in them Ex: "ab" > "aa" - true
+    </script>
+    <script>
+        // 3. Unary Operators
+        // nums in str can be increment or decrement
+        // str cannot be increment the result is NaN
+        var b = "str"
+        //document.write(b**2)
+    </script>
+    <script>
+        // 4. Ternary Operators
+        exp = 0 == null;
+        if (exp) {
+            document.body.style.backgroundColor = 'lightgreen';
+        }
+        else {
+            document.body.style.backgroundColor = 'lightcoral';
+        }
+        // When a num and numstr are compared with >,< then numstr is converted into num.
+        // When typeof(str) > typeof(num) - true because "string" > "number" are compared by char.
+        // When num and str are compared the str is converted into num - NaN. So, it becomes always False.
+    </script>
+    <script>
+        // 5. Operators Typecasting
+        // var a = "HONDA";
+        // //var b = !a;
+        // --a;
+        // document.writeln(a);
+        // document.writeln(typeof (a));
+
+        // document.writeln(b);
+        // document.writeln(typeof (b));
+
+        // When a numstr is kept a sign before it then it is converted into number and shown if it - sign.
+        // When a numstr is incremented/decremented then it is converted into number
+        // When a numstr like "1001ha" is passed as argument to parseInt function then it converts a 1001 but Number() doesn't work
+        // parseInt() - checks char by char but Number() - Directly converts into a number
+    </script>
+</body>
+
+</html>

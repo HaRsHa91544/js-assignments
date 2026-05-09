@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script crossorigin="anonymous" src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin="anonymous" src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script> -->
+</head>
+
+<body>
+    <!-- <div id="root"></div>
+    <script type="text/babel">
+        function bow() {
+            alert('Bowwwww');
+        }
+        var Button = 'strong';
+        var jsxBtn = <Button onClick={bow}>Click Here to Bow...</Button>;
+        console.log(jsxBtn);
+        ReactDOM.render(jsxBtn, document.getElementById('root'));
+    </script> -->
+    <button onclick="clickMe(event)">Click me</button>
+    <script>
+        document.addEventListener('click', (ev) => {
+            const changedEventObj = { target: ev.target };
+            console.log(changedEventObj);
+        });
+
+        function clickMe(ev) {
+            console.log(ev);
+        }
+    </script>
+</body>
+
+</html>

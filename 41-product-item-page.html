@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <header class="products-header">
+        <h1 class="products-header-h1">Product Page</h1>
+        <h2 class="products-cart-h2">Cart: <span class="cart-items-count-span">0</span></h2>
+    </header>
+    <main class="product-main-section">
+        <section class="product-item-container">
+        </section>
+    </main>
+    <script>
+        const url = new URL(location.href);
+        const productId = url.searchParams.get('product-id');
+
+        const productItemContainer = document.querySelector('.product-item-container');
+        const cartItemsCountSpan = document.querySelector('.cart-items-count-span');
+
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+        function getProductDetails() {
+            fetch(`https://dummyjson.com/product/${productId}`).then(res => res.json())
+                .then(details => renderProductDetails(details))
+        }
+
+        function renderProductDetails(details) {
+            const { id, title, thumbnail, price, rating, stock, warrantyInformation } = details;
+            productItemContainer.innerHTML = `
+                <img src="${thumbnail}" class="product-image">
+                <h2 class="product-title">${title}</h2>
+                <h3 class="product-price">$${price}</h3>
+                <span class="product-ratings">Ratings: ${rating}</span>
+                <h4 class="product-stock">Hurry up, Only ${stock} Left!</h4>
+                <h4 class="product-warranty">${warrantyInformation}</h5>
+                <button class="add-to-cart-btn" onclick="addProductToCart(event)" data-product-id="${id}" data-product-title="${title}">Add to Cart</button>
+            `;
+        }
+
+        function addProductToCart(e) {
+            const { productId, productTitle } = e.target.dataset;
+            cart.push({ productId, productTitle });
+            localStorage.setItem('cart', JSON.stringify(cart));
+            renderCartCount();
+        }
+
+        function renderCartCount() {
+            let cartCount = JSON.parse(localStorage.getItem('cart'))?.length || 0;
+            cartItemsCountSpan.innerText = cartCount;
+        }
+
+        window.addEventListener('load', renderCartCount);
+
+        getProductDetails();
+    </script>
+</body>
+
+</html>

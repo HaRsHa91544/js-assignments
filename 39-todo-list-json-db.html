@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List - JSON DB</title>
+    <style>
+        .completed {
+            text-decoration: line-through;
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Features -->
+    <!-- 1. Add, View, Delete and Mark as Completed -->
+    <!-- 2. Edit a Todo, Keyboard Support -->
+    <!-- 3. Filter Todos: All, Completed, Pending -->
+    <!-- 4. Delete Completed ones -->
+    <!-- 5. Search Todo, Todo Count -->
+    <h1>Todo List Stored in JSON dB</h1>
+    <div class="todos-input-container">
+        <input type="text" name="task" class="task-input" placeholder="Enter the Task">
+        <button class="add-task-btn">Add Task</button>
+    </div>
+    <div class="filters-container">
+        <label>Filter by:</label>
+        <select name="" class="filters-input">
+            <option value="all">All</option>
+            <option value="pending">Pending</option>
+            <option value="completed">Completed</option>
+        </select>
+        <button class="delete-completed-tasks-btn">Delete Completed Tasks</button>
+    </div>
+    <ul class="todos-container">
+
+    </ul>
+    <script>
+        const taskInput = document.querySelector('.task-input');
+        const todosContainer = document.querySelector('.todos-container');
+        const addTaskBtn = document.querySelector('.add-task-btn');
+        const filtersInput = document.querySelector('.filters-input');
+        const deleteCompletedTasksBtn = document.querySelector('.delete-completed-tasks-btn');
+
+        addTaskBtn.addEventListener('click', addTaskToTodos);
+        taskInput.addEventListener('keyup', (eventObj) => {
+            if (eventObj.key === 'Enter') addTaskToTodos();
+        });
+        filtersInput.addEventListener('change', () => {
+            if (filtersInput.value === 'all') getTodos(renderTodos);
+            else if (filtersInput.value === 'completed') getTodosByFilter(true);
+            else if (filtersInput.value === 'pending') getTodosByFilter(false);
+        });
+        deleteCompletedTasksBtn.addEventListener('click', () => getTodos(deleteCompletedTasks));
+
+        function getTodos(callbackFn) {
+            fetch('http://localhost:3000/todos').then(res => {
+                return res.json();
+            }).then(todos => {
+                callbackFn(todos);
+            }).catch((error) => {
+                alert('Error Occured: ', error);
+            });
+        }
+
+        function renderTodos(todos) {
+            if (!(Array.isArray(todos)) || !(todos.length)) {
+                todosContainer.innerText = 'No Tasks Found :(';
+                return;
+            }
+
+            todosContainer.innerHTML = '';
+
+            todos.forEach(task => {
+                const taskLi = document.createElement('li');
+
+                const taskNameSpan = document.createElement('span');
+                taskNameSpan.innerText = task.taskName;
+
+                const taskCheckbox = document.createElement('input');
+                taskCheckbox.type = 'checkbox';
+                if (task.isCompleted) taskCheckbox.checked = true, taskNameSpan.classList.add('completed');
+                taskCheckbox.addEventListener('change', () => {
+                    updateTaskStatus(task);
+                });
+
+                const taskEditBtn = document.createElement('button');
+                taskEditBtn.innerText = 'Edit';
+                taskEditBtn.addEventListener('click', () => {
+                    editTaskInTodos(task);
+                });
+
+                const taskDeleteBtn = document.createElement('button');
+                taskDeleteBtn.innerText = 'Delete';
+                taskDeleteBtn.addEventListener('click', () => {
+                    deleteTaskFromTodos(task);
+                });
+
+                taskLi.appendChild(taskCheckbox);
+                taskLi.appendChild(taskNameSpan);
+                taskLi.appendChild(taskEditBtn);
+                taskLi.appendChild(taskDeleteBtn);
+
+                todosContainer.appendChild(taskLi);
+            });
+        }
+
+        function addTaskToTodos() {
+            let newTask = taskInput.value;
+            taskInput.value = '';
+
+            if (!newTask.trim()) return;
+
+            fetch('http://localhost:3000/todos', {
+                method: 'POST',
+                headers: {
+                    'Content-type': 'application/json'
+                },
+                body: JSON.stringify({
+                    taskName: newTask,
+                    isCompleted: false
+                })
+            }).then(getTodos(renderTodos));
+        }
+
+        function updateTaskStatus(task) {
+            const newStatus = !(task.isCompleted);
+            fetch(`http://localhost:3000/todos/${task.id}`, {
+                method: 'PATCH',
+                headers: {
+                    'Content-type': 'application/json'
+                },
+                body: JSON.stringify({
+                    isCompleted: newStatus
+                })
+            }).then((res) => {
+                if (!(res.ok)) alert('Try again'), window.location.reload();
+                getTodos(renderTodos);
+            })
+        }
+
+        function editTaskInTodos(task) {
+            const newTaskName = prompt('Edit the Task Name', task.taskName);
+            if (!newTaskName) {
+                return;
+            }
+            fetch(`http://localhost:3000/todos/${task.id}`, {
+                method: 'PATCH',
+                headers: {
+                    'Content-type': 'application/json'
+                },
+                body: JSON.stringify({
+                    taskName: newTaskName
+                })
+            }).then((res) => {
+                if (!(res.ok)) alert('Try again'), window.location.reload();
+                getTodos(renderTodos);
+            })
+        }
+
+        function deleteTaskFromTodos(task) {
+            fetch(`http://localhost:3000/todos/${task.id}`, {
+                method: 'DELETE'
+            }).then((res) => {
+                if (!(res.ok)) alert('Try again'), window.location.reload();
+
+                getTodos(renderTodos);
+            });
+        }
+
+        function getTodosByFilter(filter) {
+            fetch(`http://localhost:3000/todos?isCompleted=${filter}`)
+                .then(res => res.json())
+                .then(todos => renderTodos(todos));
+        }
+
+        function deleteCompletedTasks(todos) {
+            if (!(Array.isArray(todos))) return;
+            todos.forEach(todo => {
+                fetch(`http://localhost:3000/todos${todo.id}`, {
+                    method: 'DELETE',
+                    headers: {
+                        'Content-type': 'application/json'
+                    }
+                }).then((res) => {
+                    if (!(res.ok)) alert('Try again'), window.location.reload();
+                    getTodos(renderTodos);
+                });
+            });
+        }
+
+        getTodos(renderTodos);
+    </script>
+</body>
+
+</html>

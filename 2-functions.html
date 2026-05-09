@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        //Here abc is calling by sending a paramter as a function
+        // function abc(a) {
+        //     a()
+        // }
+        // abc(function () {
+        //     document.writeln("hi")
+        // });
+    </script>
+    <script>
+        //In this function the ReferenceError raises after execution of a() because b() is not there
+        // function abc(a, b) {
+        //     a();
+        //     b();
+        // }
+        // abc(function () {
+        //     document.write("hello");
+        // })
+    </script>
+    <script>
+        //Just executes normally and the y is undefined
+        // function abc(x, y) {
+        //     x();
+        // }
+        // abc(function () {
+        //     var ar = [8, 90, 56, 34, 12];
+        //     for (var i = 0; i <= ar.length - 1; i++) {
+        //         document.writeln(ar[i])
+        //     }
+        // })
+    </script>
+    <script>
+        //First the function gets executed and prints b and undefined is printed
+        // because it doesn't returns anything
+        // var x = function (a, b) {
+        //     if (a === b) {
+        //         document.writeln("a")
+        //     }
+        //     else {
+        //         document.writeln(b)
+        //     }
+        // }
+        // document.writeln(x(4,9))
+    </script>
+    <script>
+        //If a variable is created in function and accessed before it is created in the function then it is undefined
+        //We cannot return 2 values from a function and it returns the last value
+        //If a function is called before creating a variable then it is undefined
+        //A variable name and a function name cannnot be same
+        function abc(a) {
+            var b = "Hello Edupoly founder";
+            console.log(a);
+            function xyz(a) {
+                a += 5;
+                console.log(a);
+                b = " Praveen Sir";
+                return b;
+            }
+            return xyz(a);
+        }
+        var c = abc(20)
+        console.log(c);
+    </script>
+</body>
+
+</html>

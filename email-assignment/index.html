@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+
+<body style="margin:0; padding:0; background:#1a1a1a; font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif">
+
+    <!-- Outer wrapper -->
+    <table width="100%" cellpadding="0" cellspacing="0" style="background:#1a1a1a; padding:40px 0;">
+        <tr>
+            <td align="center">
+
+                <!-- Main card -->
+                <table width="640" cellpadding="0" cellspacing="0" style="background:#2b2b2b; color:#ffffff;">
+                    <tr align="center">
+                        <th style="padding:32px; font-size:32px; line-height:1.4;">
+                            K Harsha Vardhan
+                        </th>
+                    </tr>
+                    <tr align="center">
+                        <!-- Image -->
+                        <td style="padding:16px;">
+                            <img src="harsha.png" alt="" width="400"
+                                style=" border: 1px solid rgba(255, 255, 255, 0.812); box-shadow: 0px 0px 20px gainsboro;">
+                        </td>
+                    </tr>
+                    <tr align="center">
+                        <td style="padding:32px; font-size:24px; line-height:1.4;">
+                            Built a Small Team of Web Developers with College Friends:
+                            <strong>StarterWave</strong>
+                        </td>
+                    </tr>
+                    <tr align="center">
+                        <td style="padding:32px; font-size:24px; line-height:1.4;">
+                            We Built a <strong>Basic CRM</strong> for a Pharma Company.
+                        </td>
+                    </tr>
+                    <tr align="center">
+                        <td style="padding:32px; font-size:24px; line-height:1.4;">
+                            Developed a Food Delivery Web App by integrating Customers, Restaurants and Delivery Agents.
+                            <strong>Failed at Production, but Learnt a Lot.</strong>
+                        </td>
+                    </tr>
+                    <tr align="center">
+                        <td style="padding:32px; font-size:24px; line-height:1.4;">
+                            Now, I joined as an Intern in <strong>ThoughtWorks</strong> PATH Program.
+                        </td>
+                    </tr>
+                    <tr align="center">
+                        <td colspan="2" align="center"
+                            style="padding:24px; font-size:24px; font-weight:bold; background:#000000;">
+                            Met Dronacharya in Kaliyug, That's you Sir!<br>
+                            You are the Real and Rare Teacher we Found.
+                        </td>
+                    </tr>
+                </table>
+
+            </td>
+        </tr>
+    </table>
+    <button class="inc">Increment</button>
+    <div class="btn-div">
+
+    </div>
+    <script>
+        let count = 0;
+        document.querySelectorAll('.inc').forEach(btn => btn.addEventListener('click', () => { count--, console.log(count) }));
+        function addInc() {
+            document.querySelector('.btn-div').innerHTML += '<button class="inc">Increment</button>';
+            document.querySelectorAll('.inc').forEach(btn => btn.addEventListener('click', () => { count++, console.log(count) }));
+        }
+        addInc();
+    </script>
+</body>
+
+</html>

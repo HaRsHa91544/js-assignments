@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>Todo List</h1>
+    <input type="text" id="new-task-input" placeholder="Enter a new Task">
+    <button id="btn" onclick="addTask()">+ Add</button>
+    <ul id="todo-list">
+        harsha
+    </ul>
+    <script>
+        const todoHTMLList = document.getElementById('todo-list');
+
+        //State
+        let todoList = ['Pay Rent'];
+
+        //UI
+        function renderTodoList() {
+            todoHTMLList.innerHTML = '';
+            todoList.forEach((item, index) => {
+                const todoListItem = document.createElement('li');
+                const todoItem = document.createElement('span');
+                const todoButton = document.createElement('button');
+
+                todoItem.innerText = item;
+                todoButton.innerText = 'Delete';
+
+                //Delete Action
+                todoButton.onclick = () => { todoList.splice(index, 1); renderTodoList(); };
+
+                todoListItem.appendChild(todoItem);
+                todoListItem.appendChild(todoButton);
+
+                todoHTMLList.appendChild(todoListItem);
+            });
+        }
+
+        renderTodoList();
+
+        //Add Action
+        function addTask() {
+            todoList.push(document.getElementById('new-task-input').value);
+            document.getElementById('new-task-input').value = '';
+            renderTodoList();
+        }
+    </script>
+</body>
+
+</html>

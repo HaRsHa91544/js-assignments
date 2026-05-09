@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        th,
+        tr {
+            font-size: 24px;
+            padding: 16px;
+        }
+
+        th:hover {
+            background-color: rgb(241, 241, 241);
+            cursor: pointer;
+        }
+
+        table {
+            border-collapse: collapse;
+        }
+    </style>
+</head>
+
+<body>
+    <form name="sform" onsubmit="handleSubmit(event)">
+        Full Name:
+        <br>
+        <input type="text" name="fullname">
+        <br>
+        Gender:
+        <br>
+        <input type="radio" name="gender" value="F"><label>:Female</label>
+        <input type="radio" name="gender" value="M"><label>:Male</label>
+        <input type="radio" name="gender" value="O"><label>:Others</label>
+        <br>
+        Technology:
+        <br>
+        <input type="checkbox" name="technology" value="js">:Javascript
+        <input type="checkbox" name="technology" value="rjs">:ReactJS
+        <input type="checkbox" name="technology" value="ajs">:Angular
+        <input type="checkbox" name="technology" value="njs">:NodeJS
+        <br>
+        Address:
+        <br>
+
+        <textarea name="address"></textarea>
+        <br>
+        <button>Show Student</button>
+    </form>
+
+    <br>
+    <br>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th onclick="sortByColumn('fullname')">Fullname</th>
+                <th onclick="sortByColumn('gender')">Gender</th>
+                <th onclick="sortByColumn('technology')">Technologies</th>
+                <th onclick="sortByColumn('address')">Address</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <script>
+        var studentsCollection = [];
+
+        function handleSubmit(ev) {
+            let newStudent = {
+                fullname: '',
+                gender: "",
+                technology: [],
+                address: ""
+            }
+            ev.preventDefault();
+            // let studentData = Array(...document.sform);
+            // console.dir(studentData);
+            [...document.sform].forEach((ele) => {
+                if (ele.type === 'text' || ele.type === 'textarea') {
+                    newStudent[ele.name] = ele.value;
+                }
+                else if (ele.name === 'gender' && ele.checked) {
+                    newStudent.gender = ele.value;
+                }
+                else if (ele.name === 'technology' && ele.checked) {
+                    newStudent.technology.push(ele.value);
+                }
+            });
+            studentsCollection.push(newStudent);
+            document.sform.reset();
+            renderTable();
+        }
+
+        function renderTable() {
+            const studentsTableBody = document.querySelector('tbody');
+            let studentsRowsHTML = '';
+            studentsTableBody.innerHTML = studentsRowsHTML;
+            studentsCollection.forEach((student) => {
+                studentsRowsHTML += `
+                <tr>
+                    <td>${student.fullname}</td>
+                    <td>${student.gender}</td>
+                    <td>${student.technology}</td>
+                    <td>${student.address}</td>
+                </tr>
+                `;
+            });
+            studentsTableBody.innerHTML = studentsRowsHTML;
+        }
+
+        function sortByColumn(columnName) {
+            if (columnName === 'fullname' || columnName === 'gender' || columnName === 'address') {
+                studentsCollection.sort((currentStudent, nextStudent) => {
+                    if (currentStudent[columnName] > nextStudent[columnName]) return 1;
+                    else return -1;
+                });
+                renderTable();
+            }
+            else if (columnName === 'technology') {
+                studentsCollection.sort((currentStudent, nextStudent) => {
+                    if (currentStudent[columnName].length > nextStudent[columnName].length) return 1;
+                    else return -1;
+                });
+                renderTable();
+            }
+        }
+
+
+        // function showGender() {
+
+
+        //     console.log(document.sform.gender.value);
+
+        //     // var x = document.getElementsByName('gender')
+        //     // x.forEach(function (el) {
+        //     //     if (el.checked) {
+        //     //         console.log(el.value);
+        //     //     }
+        //     // })
+        // }
+    </script>
+</body>
+
+</html>

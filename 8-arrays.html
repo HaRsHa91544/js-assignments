@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Document</title>
+</head>
+
+<body>
+   <!-- 1. Program to write a function to add an element to the end of an array -->
+   <script>
+      // let arr = [10, 20, 30, 40, 50];
+      // function addElement(arr, ele) {
+      //     if (Array.isArray(arr)) {
+      //         arr[arr.length] = ele;
+      //         return;
+      //     }
+      //     else {
+      //         return;
+      //     }
+      // }
+      // addElement(arr, 60);
+      // console.log(arr);
+
+      /*
+      1. Intialize an array
+      2. Define a function with a name 'addElement' and set 2 arguments for to pass an array and element to push into that array.
+      3. Check the passed array is an array in the function body using Array.isArray() method
+         if it is true then push the element passed in the function into the array and return from the function.
+      4. If it is false then return from the function. 
+      5. Call the function and pass the intialized array and an element to push into that array.
+      6. Finally, Print the array to check if the operation is successful.
+      */
+   </script>
+   <!-- 2. Program to write a function to remove an element at the end of an array -->
+   <script>
+      // let arr = [10, 20, 30];
+      // function popElement(arr) {
+      //     if (Array.isArray(arr)) {
+      //         arr.pop();
+      //         return;
+      //     }
+      //     else {
+      //         return;
+      //     }
+      // }
+      // popElement(arr);
+      // console.log(arr);
+      /*
+      1. Initialize an array 
+      2. Define a function with a name 'popElement' with argument as arr to pass an array to the function.
+      3. In the body of function check 'arr' is an array if it is true then remove the last element of the array using arr.pop() method
+         and return from the function.
+      4. If it is false simply return from the function.
+      5. Call the function by passing the initialized array, in js an array is passed as reference to the function. So, it directly modifies the original array 
+         without explicitly returning the array in the function.
+      6. Finally, print the array.
+      */
+   </script>
+   <!-- 3. Program to create a function to return the largest element in an array -->
+   <script>
+      // function findMax(ar) {
+      //     if (!Array.isArray(ar)) {
+      //         return 'It is not an Array';
+      //     }
+      //     else if (ar.length <= 1) {
+      //         return ar[0] || 0;
+      //     }
+      //     let max = ar[0];
+      //     for (let i = 1; i < ar.length; i++) {
+      //         if (max < ar[i])
+      //             max = ar[i];
+      //     }
+      //     return max;
+      // }
+      // let ar = [10, 20, 30, 4, 90];
+      // console.log(findMax(ar));
+
+      /*
+      1. First, Initialize an array with elements to find a largest element.
+      2. Define a function with name called 'findMax' and with a parameter to take an array from as an argument from the
+         function call.
+      3. In function body, Check if the parameter 'ar' is an Array using Static Method called Array.isArray()
+         if not then return 'It is not an Array' from the function.
+      4. If 'ar' parameter is an array then check the length of the array. If it is less than or equal to 1 then return
+         first element because there is only single element in the array and it is largest or return 0 if no elements exists.
+      5. If the length of the array is greater than 1 then the largest element can be found by iterating the entire elements
+         in the array and checking the each element in the iteration is checked with the element present in a variable 'max'.
+      6. Intially, max variable contains first element of array assuming that first element is the largest.
+         At every iteration the element of array is checked with max. If element in the iteration is greater than max then
+         the max is reassigned with current iteration element.
+      7. After completion of all iterations the max variable contains the largest element of the array and it is returned.
+      8. Call the function findMax() by passing the argument as an array.
+      9. And display the result returned from the function.
+      */
+   </script>
+   <!-- 4. Program to print the elements in an array except the first element -->
+   <script>
+      // const arr = [23, 34, 54, 0, 4, 7];
+      // let brr = arr.filter((ele, i) => {
+      //     if (i === 0) {
+      //         return false;
+      //     }
+      //     return true;
+      // });
+      /*
+      1. Initialize an array with elements present in it.
+      2. Declare an another array to store the reference of the new array which has all elements of the original array
+         except first element.
+      3. Call the filter method with array instance as original array and check the index of the element in a specific callback if 
+         it is 0 means first element then don't push it into the array. If the index is not 0 then push it into the array.
+      4. After completing the all callback execution, finally display the new array.
+
+      Don't use words like push when you're talking about filter() instead use 'include', 'keep' and 'accept'.
+      */
+   </script>
+   <!-- 5. Program to print the first 4 elements of an array -->
+   <script>
+      //   let arr = [10, 40, 20, 60, 80, 30, 90, 100, 289, 900];
+      //   console.log(arr.filter((ele, i) => {
+      //       if (i < 4) {
+      //           return true;
+      //       }
+      //       return false;
+      //   }));
+      /*
+      1. Initialize an array with elements to display the first 4 of them.
+      2. Check the each element is in the first 4 positions of the array.
+      3. If it is there then include it in the new array.
+      4. After completion of the review, display the new array with first 4 elements of the array.
+      */
+   </script>
+   <!-- 6. Program to sum all the elements of an array -->
+   <script>
+      // const arr = [10, 20, 40, 70, 90];
+      // let sum = arr.reduce((a, b) => a + b);
+      // console.log(sum);
+      /*
+     1. Create an array with elements to find the sum of all elements of an array.
+     2. Iterate the entire array.
+     3. Accumulate the Sum of present element with previous element of the array in every iteration.
+     4. Display the Total Sum of the elements of an array.
+     */
+   </script>
+   <!-- 7. Program to reduce the elements in an array by 25% -->
+   <script>
+      // const arr = [45, 60, 80, 90, 25];
+      // let reducedArray = arr.map((ele) => {
+      //    return ele - (ele * 25) / 100;
+      // });
+      // console.log(reducedArray);
+      /*
+      1. Take a Set of Numbers to reduce them by 25%.
+      2. Extract each Number in the Set through iterating the entire set.
+      3. Reduce the extracted Number by 25% through subtracting the number with 25% part of the number.
+      4. Keep all the reduced Numbers in an another set.
+      5. Display the new set of the reduced Numbers.
+      */
+   </script>
+   <!-- 8. Program to extract the perfect squares from an array -->
+   <script>
+      // const arr = [10, 16, 25, 48, 90, 89, 64, 56];
+      // let perfectSquares = arr.filter((ele) => {
+      //    return Math.sqrt(ele) % 1 === 0;
+      // });
+      // console.log(perfectSquares);
+      /*
+      1. Take the collection of the Numbers to extract the perfect squares.
+      2. Process the each Number in the collection.
+      3. Check the each Number by finding the Square root and Dividing that Number by 1 it should give the Remainder as 0.
+         Because the Perfect Square's Square root should be in Integer form.
+      4. If the Number satisfies the condition then it is a Perfect Square.
+      5. Create a new collection and keep the all perfect squares in it.
+      6. Finally, display the new collection with perfect squares in the original collection of Numbers.
+      */
+   </script>
+   <!-- 9. Program to remove the Duplicate Numbers in an array -->
+   <script>
+      // const arr = [1, 2, 2, 2, 3, 3, 4, 2, 4, 5, 4];
+      // for (let i = 0; i < arr.length; i++) {
+      //    for (let j = i + 1; j < arr.length; j++) {
+      //       if (arr[i] == arr[j]) {
+      //          arr.splice(j, 1);
+      //          j--;
+      //       }
+      //    }
+      // }
+      // console.log(arr);
+
+      /*
+      1. Take a collection of Numbers with duplicates.
+      2. Take a number as a Key and Check each number in the collection sequentially to find the same number like key.
+      3. If same number is found then remove that number from the collection and again start checking from the next number of the Key.
+      4. Repeat the process till the entire collection's numbers are checked and removed all the duplicates.
+      5. Upon completion of the process, display the collection with removed duplicates.
+      */
+   </script>
+</body>
+
+</html>

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        #products-list {
+            padding: 0;
+            display: grid;
+            grid-template-columns: 220px 220px 220px;
+            list-style: none;
+        }
+
+        #products-list li {
+            border: 1px solid rgb(230, 230, 230);
+            margin: 24px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        #products-list li img {
+            width: 100px;
+        }
+
+        #products-list li h3,
+        #products-list li h4 {
+            text-align: center;
+        }
+
+        #products-list li button,
+        #cart-items-list li button {
+            padding: 8px 24px;
+            cursor: pointer;
+            background-color: rgb(0, 128, 34);
+            color: white;
+            border: none;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: all 0.3s ease-in-out;
+        }
+
+        #products-list li button:hover,
+        #cart-items-list li button:hover {
+            background-color: rgb(0, 100, 10);
+        }
+
+        #products-list li button:active,
+        #cart-items-list li button:active {
+            background-color: rgb(0, 64, 6);
+        }
+
+        #products-list li .new-quantity-btn button,
+        #cart-items-list li .new-quantity-btn button {
+            padding: 0px;
+            font-size: 24px;
+            width: 24px;
+            margin: 8px;
+        }
+
+        #cart-container {
+            width: 700px;
+        }
+
+        #cart-items-list {
+            padding: 0;
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+
+        #cart-items-list li {
+            box-sizing: border-box;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            background-color: rgb(250, 250, 250);
+            padding: 8px 16px;
+            margin: 8px;
+            gap: 48px;
+        }
+
+        #cart-items-list li h3 {
+            width: 300px;
+        }
+
+        #cart-items-list li .new-quantity-btn {
+            width: 200px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <ul id="products-list">
+
+    </ul>
+
+    <div id="cart-container">
+        <h2>Cart - <span id="cart-items-count"></span></h2>
+        <ul id="cart-items-list">
+
+        </ul>
+        <h3>Total: <span id="cart-total-span"></span></h3>
+    </div>
+    <script>
+        const productsList = document.getElementById('products-list');
+        const cartItemsList = document.getElementById('cart-items-list');
+        let cart = [];
+
+        getProducts();
+
+        function getProducts() {
+            fetch('https://dummyjson.com/product?limit=30')
+                .then((response) => {
+                    return response.json();
+                })
+                .then((data) => {
+                    data.products.sort((prod1, prod2) => {
+                        if (prod1.title > prod2.title)
+                            return 1;
+                        else
+                            return -1;
+                    });
+                    renderProducts(data.products);
+                    renderCart();
+                });
+        }
+
+        function renderProducts(products) {
+            products.forEach((product, index) => {
+                const productListItem = document.createElement('li');
+                const productImg = document.createElement('img');
+                const productTitleH3 = document.createElement('h3');
+                const productPriceH4 = document.createElement('h4');
+                const productCartBtn = document.createElement('button');
+
+                productImg.src = product.thumbnail;
+                productTitleH3.innerText = product.title;
+                productPriceH4.innerText = '$' + product.price;
+
+                productCartBtn.innerText = 'Add to Cart';
+
+                productCartBtn.onclick = () => {
+                    const newQuantityBtn = document.createElement('div');
+                    const minQuantityBtn = document.createElement('button');
+                    const maxQuantityBtn = document.createElement('button');
+                    const quantitySpan = document.createElement('span');
+
+                    let cartItem = {
+                        title: product.title,
+                        price: product.price,
+                        quantity: 1,
+                        productCartBtn,
+                        productNewQuantityBtn: newQuantityBtn
+                    };
+
+                    cartItem['totalPrice'] = Number((cartItem.price * cartItem.quantity).toFixed(2));
+
+                    cart.push(cartItem);
+
+                    minQuantityBtn.innerText = '-';
+                    minQuantityBtn.addEventListener('click', () => {
+                        if (cartItem.quantity > 1) cartItem.quantity--,
+                            cartItem['totalPrice'] = Number((cartItem.price * cartItem.quantity).toFixed(2)),
+                            quantitySpan.innerText = cartItem.quantity;
+
+                        else productCartBtn.style.display = 'block',
+                            newQuantityBtn.style.display = 'none',
+                            cart.splice(cart.indexOf(cartItem), 1);
+                        renderCart();
+                    });
+
+                    maxQuantityBtn.innerText = '+';
+                    maxQuantityBtn.addEventListener('click', () => {
+                        cartItem.quantity++;
+                        cartItem['totalPrice'] = Number((cartItem.price * cartItem.quantity).toFixed(2));
+                        quantitySpan.innerText = cartItem.quantity;
+                        renderCart();
+                    });
+
+                    quantitySpan.innerText = cartItem.quantity;
+
+                    newQuantityBtn.classList.add('new-quantity-btn');
+
+                    newQuantityBtn.appendChild(minQuantityBtn);
+                    newQuantityBtn.appendChild(quantitySpan);
+                    newQuantityBtn.appendChild(maxQuantityBtn);
+
+                    productListItem.appendChild(newQuantityBtn);
+
+                    productCartBtn.style.display = 'none';
+
+                    renderCart();
+                }
+
+                productListItem.appendChild(productImg);
+                productListItem.appendChild(productTitleH3);
+                productListItem.appendChild(productPriceH4);
+                productListItem.appendChild(productCartBtn);
+
+                productsList.appendChild(productListItem);
+            });
+        }
+
+        function renderCart() {
+            cartItemsList.innerHTML = '';
+
+            cart.forEach(item => {
+                const cartListItem = document.createElement('li');
+                const cartItemTitleH3 = document.createElement('h3');
+                const cartItemPriceH5 = document.createElement('h5');
+                const cartItemTotalPriceH2 = document.createElement('h3');
+
+                const newQuantityBtn = document.createElement('div');
+                const minQuantityBtn = document.createElement('button');
+                const maxQuantityBtn = document.createElement('button');
+                const quantitySpan = document.createElement('span');
+
+                cartItemTitleH3.innerText = item.title;
+                cartItemPriceH5.innerText = '$' + item.price;
+                cartItemTotalPriceH2.innerText = '$' + item.totalPrice;
+
+                quantitySpan.innerText = item.quantity;
+
+                minQuantityBtn.innerText = '-';
+                minQuantityBtn.addEventListener('click', () => {
+                    if (item.quantity > 1) item.quantity--,
+                        item['totalPrice'] = Number((item.price * item.quantity).toFixed(2)),
+                        item.productNewQuantityBtn.children[1].innerText = item.quantity;
+
+                    else cart.splice(cart.indexOf(item), 1),
+                        item.productNewQuantityBtn.style.display = 'none',
+                        item.productCartBtn.style.display = 'block';
+
+                    renderCart();
+                });
+
+                maxQuantityBtn.innerText = '+';
+                maxQuantityBtn.addEventListener('click', () => {
+                    item.quantity++;
+                    item['totalPrice'] = Number((item.price * item.quantity).toFixed(2));
+                    item.productNewQuantityBtn.children[1].innerText = item.quantity;
+                    renderCart();
+                });
+
+                newQuantityBtn.classList.add('new-quantity-btn');
+
+                newQuantityBtn.appendChild(minQuantityBtn);
+                newQuantityBtn.appendChild(quantitySpan);
+                newQuantityBtn.appendChild(maxQuantityBtn);
+
+                cartListItem.appendChild(cartItemTitleH3);
+                cartListItem.appendChild(newQuantityBtn);
+                cartListItem.appendChild(cartItemPriceH5);
+                cartListItem.appendChild(cartItemTotalPriceH2);
+
+                cartItemsList.appendChild(cartListItem);
+            });
+
+            showCartItemsCount();
+            showCartTotal();
+        }
+
+        function showCartItemsCount() {
+            const cartItemsCountSpan = document.getElementById('cart-items-count');
+            cartItemsCountSpan.innerText = (cart.length > 0) ? `${cart.length} Items` : 'No Items!';
+        }
+
+        function showCartTotal() {
+            const cartTotalSpan = document.getElementById('cart-total-span');
+            let cartTotal = 0;
+            if (cart.length)
+                cart.forEach((cartItem) => {
+                    cartTotal += cartItem.totalPrice;
+                });
+            cartTotalSpan.innerText = '$' + cartTotal.toFixed(2);
+        }
+    </script>
+</body>
+
+</html>

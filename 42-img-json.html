@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Img to JSON</title>
+</head>
+
+<body>
+    <form id="img-upload-form">
+        <input type="file" accept=".png,.jpg,.jpeg" name="image"><br><br>
+        <button id="submit-btn">Upload to JSON Server</button>
+    </form>
+    <ul id="images-list">
+
+    </ul>
+    <script>
+        const imgUploadForm = document.getElementById('img-upload-form');
+        imgUploadForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const file = imgUploadForm.image.files[0];
+            const reader = new FileReader();
+
+            reader.readAsDataURL(file);
+
+            reader.onload = () => {
+                fetch('http://localhost:3000/images', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        image: reader.result
+                    })
+                }).then(() => getImages());
+            };
+        });
+
+        function getImages() {
+            fetch('http://localhost:3000/images').then(res => res.json()).then(data => {
+                document.getElementById('images-list').innerHTML = '';
+                let imgLiHTML = '';
+                data.forEach(img => {
+                    const [header, base64] = img.image.split(',');
+                    const mime = header.match(/:(.*?);/)[1];
+
+                    const bytes = atob(base64);
+                    const buffer = new Uint8Array(bytes.length);
+
+                    for (let i = 0; i < bytes.length; i++) {
+                        buffer[i] = bytes.charCodeAt(i);
+                    }
+
+                    const blob = new Blob([buffer], { type: mime });
+                    const blobUrl = URL.createObjectURL(blob);
+
+                    imgLiHTML += `
+                        <li>
+                            <a href="${blobUrl}" target="_blank" rel="noopener noreferrer">Click</a>
+                        </li>
+                    `;
+                });
+                document.getElementById('images-list').innerHTML = imgLiHTML;
+            });
+        }
+
+        getImages();
+    </script>
+</body>
+
+</html>

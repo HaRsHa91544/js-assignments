@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        }
+
+        html {
+            font-size: 16px;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        #hero {
+            position: relative;
+            height: 88vh;
+            width: 100%;
+            text-align: center;
+            box-sizing: border-box;
+            margin: 3rem 0;
+            overflow-y: hidden;
+            border-bottom: 1px solid rgba(128, 128, 128, 0.5);
+        }
+
+        #hero h1 {
+            font-size: 4em;
+            margin: 1rem 0;
+        }
+
+        #hero p {
+            margin: 1rem auto;
+            width: 50%;
+            font-size: 1.3em;
+            font-weight: 300;
+            line-height: 2rem;
+        }
+
+        #hero #cta {
+            width: 30%;
+            margin: 2rem auto;
+            text-align: center;
+        }
+
+        #hero #cta button {
+            margin-left: 1rem;
+        }
+
+        button {
+            padding: 0.5rem 2rem;
+            font-size: 1.2em;
+            border-radius: 0.5rem;
+            border: 1px solid rgb(0, 128, 255);
+            cursor: pointer;
+            transition: all 0.3s ease-in-out;
+        }
+
+        button.primary {
+            background-color: rgb(0, 128, 255);
+            color: white;
+        }
+
+        button.primary:hover {
+            border: 1px solid rgb(0, 73, 145);
+            background-color: rgb(0, 73, 145);
+        }
+
+        button.secondary {
+            background-color: white;
+            color: rgb(0, 128, 255);
+        }
+
+        #hero img {
+            position: absolute;
+            border-radius: 0.5em;
+            top: 92%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border: 1px solid rgba(128, 128, 128, 0.5);
+            box-shadow: 0px 0px 10px rgba(128, 128, 128, 0.3);
+        }
+
+        #separator {
+            width: 100%;
+            height: 50px;
+            background-color: rgb(215, 215, 215);
+            box-shadow: 0px 0px 10px gray inset;
+        }
+
+        #features {
+            width: 100%;
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0rem auto;
+            gap: 0rem;
+        }
+
+        #features .feature-card {
+            width: 30%;
+            height: 56%;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: space-between;
+            box-sizing: border-box;
+        }
+
+        .feature-card .feature-icon {
+            width: 64px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            aspect-ratio: 1/1;
+            border-radius: 0.75rem;
+            background-color: rgb(0, 128, 255);
+        }
+
+        .feature-icon i {
+            color: white;
+            font-size: 2rem;
+        }
+
+        .feature-card h3 {
+            font-size: 2rem;
+            font-weight: 500;
+            margin: 0.5rem 0;
+        }
+
+        .feature-card p {
+            margin: 0 0 1rem 0;
+            color: rgb(99, 99, 99);
+        }
+
+        .feature-card button {
+            margin: 0.5rem 0 0 0;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+</head>
+
+<body>
+    <div id="hero">
+        <h1>Centered Screenshot</h1>
+        <p>Quickly design and customize responsive mobile-first sites with Bootstrap, the world’s most popular front-end
+            open source toolkit, featuring Sass variables and mixins, responsive grid system, extensive prebuilt
+            components, and powerful JavaScript plugins.</p>
+        <div id="cta">
+            <button class="primary">Primary</button>
+            <button class="secondary">Secondary</button>
+        </div>
+        <img src="img/bootstrap-docs.png" alt="" width="700">
+    </div>
+    <div id="separator"></div>
+    <div id="features">
+        <div class="feature-card">
+            <div class="feature-icon">
+                <i class="bi bi-collection"></i>
+            </div>
+            <h3>Featured title</h3>
+            <p>Paragraph of text beneath the heading to explain the heading. We'll add onto it with another sentence and
+                probably just keep going until we run out of words.</p>
+            <button class="primary">Primary</button>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">
+                <i class="bi bi-person-circle"></i>
+            </div>
+            <h3>Featured title</h3>
+            <p>Paragraph of text beneath the heading to explain the heading. We'll add onto it with another sentence and
+                probably just keep going until we run out of words.</p>
+            <button class="primary">Primary</button>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">
+                <i class="bi bi-toggles2"></i>
+            </div>
+            <h3>Featured title</h3>
+            <p>Paragraph of text beneath the heading to explain the heading. We'll add onto it with another sentence and
+                probably just keep going until we run out of words.</p>
+            <button class="primary">Primary</button>
+        </div>
+    </div>
+    <div id="separator"></div>
+</body>
+
+</html>

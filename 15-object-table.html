@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Name of Student</th>
+                <th>Age of Student</th>
+                <th>Martial Status</th>
+            </tr>
+        </thead>
+        <tbody id="students-table-body">
+
+        </tbody>
+    </table>
+    <script>
+        const listOfStudents = [
+            { name: 'Harsha', age: 18, martialStatus: 'Single' },
+            { name: 'Prudvi', age: 19, martialStatus: 'Married' },
+            { name: 'Mohan', age: 25, martialStatus: 'Divorced' },
+            { name: 'Reddy', age: 17, martialStatus: 'Third Marriage' }
+        ];
+
+        const studentsTableBody = document.getElementById('students-table-body');
+
+        listOfStudents.forEach((student) => {
+            const studentRow = document.createElement('tr');
+            const studentName = document.createElement('td');
+            studentName.innerText = student.name;
+            studentRow.appendChild(studentName);
+
+            const studentAge = document.createElement('td');
+            studentAge.innerText = student.age;
+            studentRow.appendChild(studentAge);
+
+            const studentMartialStatus = document.createElement('td');
+            studentMartialStatus.innerText = student.martialStatus;
+            studentRow.appendChild(studentMartialStatus);
+
+            studentsTableBody.appendChild(studentRow);
+        });
+    </script>
+</body>
+
+</html>

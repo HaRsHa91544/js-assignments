@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <!-- 1. Program to remove elements that are not in ascending order -->
+    <script>
+        // const ar = [34, 12, 11, 56, 37, 98, 23, 79];
+        // for (let index = 0; index < ar.length; (ar[index] > ar[index + 1]) ? ar.splice(index + 1, 1) : index++);
+        // console.log(ar);
+        /*
+        1. Take collection of numbers which is unordered.
+        2. To remove the numbers that aren't in ascending order, check the two corresponding numbers sequentially in the collection
+           that first number shouldn't be bigger than the second number.
+        3. If it is bigger then the second number should be removed from the collection because it is ascending order after checking 
+        the first 2 numbers the second number must be bigger than the first number.
+        4. Repeat the process until all numbers in the collection are checked sequentially.
+        5. Finally, display the processed collection.
+        */
+    </script>
+    <!-- 2. Program to count frequency of each element in an array. -->
+    <script>
+        // const ar = [66, 90, 23, 65, 66, 90, 45, 64, 90, 12, 23];
+        // let countObj = {};
+        // ar.forEach((ele, index) => {
+        //     let count = 0;
+        //     for (let i = 0; i < ar.length; i++) {
+        //         if (ele === ar[i]) count++;
+        //     }
+        //     countObj[ele] = count; // Objects doesn't allow duplicate keys, they adds up the values to already included key.
+        // });
+        // console.log(countObj);
+
+        /*
+        1. Take a collection of numbers with some repeating numbers to count their occurences.
+        2. Take a number in the collection sequentially and check the next number of it is repeated until the end of the collection.
+        3. If a number is repeated increase the count by 1 and repeat this process.
+        4. After completion of checking the number to the end of collection, store the number and count with relation for every number.
+        5. Repeat this process for every number in the collection and finally display the number with no. of occurrences.
+        */
+    </script>
+    <!-- 3. Program to delete the duplicate elements in an array -->
+    <script>
+        const ar = [66, 90, 23, 65, 66, 90, 45, 64, 90, 12, 23];
+        ar.forEach((ele, index) => {
+            let dupIndex = ar.indexOf(ele, index + 1);
+            while (dupIndex != -1) {
+                ar.splice(dupIndex, 1);
+                dupIndex = ar.indexOf(ele, dupIndex);
+            }
+        });
+        console.log(ar);
+        /*
+        1. Take a Collection of repeated number to remove duplicates.
+        2. Sequentially, take a number and check if it is repeated in the collection from the numbers next to it.
+        3. If it is repeated then remove the duplicate number in that position and shift the numbers in the right side of
+           collection where the duplicate number is removed to the left for 1 position.
+        4. Again, start checking from the position of the removed duplicate number.
+        5. Repeat this process for every number in the collection until all the duplicate numbers are removed.
+        6. Display the Collection without the duplicate numbers.
+        */
+    </script>
+</body>
+
+</html>

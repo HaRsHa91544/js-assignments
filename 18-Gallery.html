@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #slider {
+            width: 300px;
+            text-align: center;
+        }
+
+        #slider img {
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="slider">
+        <img src="" id="current-image">
+        <button id="prev-btn" onclick="prevImg()">Prev</button>
+        <button id="next-btn" onclick="nextImg()">Next</button>
+    </div>
+    <script>
+        const images = ["https://i.pinimg.com/1200x/0e/4f/dc/0e4fdce8ac22e09688c580e5bc4dcd7d.jpg",
+            "https://i.pinimg.com/736x/ca/e1/b4/cae1b4f6b223fe5a7bb712b680cffa67.jpg",
+            "https://i.pinimg.com/736x/fc/da/ff/fcdaff4d3f30005e462d0d3c31cfb691.jpg",
+            "https://i.pinimg.com/736x/09/7b/34/097b349ab1d78c15744c3a89ff457939.jpg",
+            "https://i.pinimg.com/736x/bf/c2/4f/bfc24f20e1d558d3c8df6163a3fe61cd.jpg"
+        ];
+
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+
+        //State
+        let i = 0;
+
+        //Actions
+        function nextImg() {
+            i++;
+            renderCurrentImage();
+        }
+
+        function prevImg() {
+            i--;
+            renderCurrentImage();
+        }
+
+        //UI
+        function renderCurrentImage() {
+            const currentImage = document.getElementById('current-image');
+            currentImage.src = images[i];
+
+            (i === 0) ? prevBtn.disabled = true : prevBtn.disabled = false;
+
+            (i === images.length - 1) ? nextBtn.disabled = true : nextBtn.disabled = false;
+        }
+
+        renderCurrentImage();
+    </script>
+</body>
+
+</html>

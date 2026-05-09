@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <!-- Program to count the specific character repeated in a String -->
+    <script>
+        // let string = prompt('Enter a String');
+        // let char = prompt('Enter a Character to Count');
+
+        // function countChars(string, char) {
+        //     if (string == '' || char == '' || char.length > 1) {
+        //         return 0;
+        //     }
+        //     let count = 0;
+        //     for (let i = 0; i < string.length; i++) {
+        //         if (string[i] == char) {
+        //             count++;
+        //         }
+        //     }
+        //     return count;
+        // }
+
+        // console.log(countChars(string, char));
+        /*
+        1. Take a String and Character as inputs from the user.
+        2. Define a Function countChars to check how many time a given char is repeated in a String. It should take 2 parameters
+           one for String and another for Character.
+        3. Firstly validate the parameters in the function that they are empty and especially the character parameter has a String or 
+           a single character. If any one of the condition satisfies then the output should be 0.
+        4. After validation, Check the each char in the String is equals to parameter char when it is equal then count it in every iteration.
+        5. Last, after the completion of iterations display the count of char repeated in given String.
+        */
+    </script>
+    <!-- Program to check a String is Palindrome or not -->
+    <script>
+        // let string = prompt('Enter a String');
+        // function mirrorIt(string) {
+        //     if (typeof string != "string" || string == '' || string.trim().length < 1) {
+        //         return false;
+        //     }
+        //     return string == string.split('').reverse().join('');
+        // }
+        // console.log(mirrorIt(string));
+        /*
+        1. Take a String as input from the user
+        2. Define a Function to check if a String is Palindrome or not by taking a string as parameter.
+        3. Verify the parameter that it is a String, not an empty String and it has some chars in it. Display the Output as false
+           if any one of them is sure.
+        4. If the String passes all the above validations then reverse the string and check it with original string.
+        5. If both the strings are same then display the output as true.
+        6. Call the function by passing the input string as argument to the function.
+        */
+    </script>
+    <!-- Program to Transform the String into Title Case -->
+    <script>
+        function toTitle(string) {
+            return string.split(' ')
+                .map((ele) => ele[0].toUpperCase() + ele.substring(1))
+                .join(' ');
+        }
+
+        let string = prompt('Enter a String');
+        let transformed = toTitle(string);
+        console.log(transformed);
+        /*
+        1. Take a Long String with multiple words as Input from the User.
+        2. Split the each Word in the string
+        3. Captialize the first letter in each word
+        4. Join the all transformed words into a Single String
+        5. Display the final transformed string
+        */
+    </script>
+</body>
+
+</html>
